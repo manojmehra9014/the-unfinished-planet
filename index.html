@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070b16">
+<title>The Unfinished Planet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" class="intro">
+  <div class="intro-stars"></div>
+  <div class="intro-content">
+    <div class="eyebrow">AN EXPERIMENT IN THE ORIGIN OF EVERYTHING</div>
+    <h1>THE UNFINISHED<br><em>PLANET</em></h1>
+    <p>A universe without rules.<br>You decide what comes next.</p>
+    <button id="beginBtn" class="primary">BEGIN FIRST CREATION <span>↗</span></button>
+    <div class="intro-foot">NO DESTINY. NO BLUEPRINT. ONLY CONSEQUENCE.</div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◉</span><span>UNFINISHED <b>PLANET</b></span></div>
+    <div class="world-name"><span class="live-dot"></span><span id="planetName">WORLD 001 — NUL</span></div>
+    <div class="top-actions">
+      <button id="pauseBtn" class="icon-btn" title="Pause simulation">Ⅱ</button>
+      <button id="saveBtn" class="icon-btn" title="Save planet">↧</button>
+      <button id="journalBtn" class="icon-btn" title="Discovery journal">≡ <span id="journalCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="left-rail">
+      <div class="rail-heading">ELEMENTS <small>01 / 05</small></div>
+      <p class="rail-hint">Choose a substance. Then touch the planet.</p>
+      <div id="elementList" class="element-list"></div>
+      <div class="selected-info">
+        <div class="micro-label">SELECTED MATTER</div>
+        <div id="selectedElement" class="selected-title">Water</div>
+        <div id="elementDescription" class="selected-copy">A possibility without a purpose.</div>
+      </div>
+      <button id="clearToolBtn" class="quiet-btn">× Clear selection</button>
+    </aside>
+
+    <section class="world-stage">
+      <div class="stage-top">
+        <div><div class="micro-label">PLANETARY OBSERVATORY</div><div class="stage-title">A world in the making</div></div>
+        <div class="coordinates" id="coords">LAT 00.0° / LONG 00.0°</div>
+      </div>
+      <div class="planet-wrap" id="planetWrap">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <canvas id="planet" aria-label="Interactive miniature planet"></canvas>
+        <div class="planet-glow"></div>
+        <div class="scanline"></div>
+        <div id="planetHint" class="planet-hint">SELECT AN ELEMENT · TOUCH THE SURFACE</div>
+        <div class="zoom-controls"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div>
+      </div>
+      <div class="stage-bottom">
+        <div class="stat"><span>BIOSPHERE</span><b id="bioStat">0.0%</b></div>
+        <div class="stat"><span>STABILITY</span><b id="stabilityStat">—</b></div>
+        <div class="stat"><span>SPECIES</span><b id="speciesStat">0</b></div>
+        <div class="stat"><span>WORLD AGE</span><b id="ageStat">00:00</b></div>
+      </div>
+      <div class="event-line"><span class="event-pulse"></span><span id="eventText">The planet is waiting for its first law.</span></div>
+    </section>
+
+    <aside class="right-rail">
+      <div class="rail-heading">FIELD NOTES <small>LIVE</small></div>
+      <div class="panel-block">
+        <div class="micro-label">CURRENT CONDITIONS</div>
+        <div class="condition"><span>Surface temperature</span><b id="tempStat">12°</b></div>
+        <div class="meter"><i id="tempMeter"></i></div>
+        <div class="condition"><span>Available energy</span><b id="energyStat">18</b></div>
+        <div class="meter"><i id="energyMeter"></i></div>
+        <div class="condition"><span>Water presence</span><b id="waterStat">0</b></div>
+        <div class="meter"><i id="waterMeter"></i></div>
+      </div>
+      <div class="panel-block">
+        <div class="micro-label">RECENT OBSERVATION</div>
+        <div id="observation" class="observation">No patterns detected. Introduce matter and watch for a response.</div>
+      </div>
+      <div class="panel-block">
+        <div class="micro-label">ACTIVE NATURAL LAWS <span id="lawCount">0</span></div>
+        <div id="activeRules" class="active-rules"><span class="empty">No laws established.</span></div>
+        <button id="labBtn" class="lab-button">＋ OPEN LAW LABORATORY</button>
+      </div>
+      <div class="panel-block history-block">
+        <div class="micro-label">PLANETARY MEMORY</div>
+        <div id="historyText" class="history-text">Nothing has happened here. Yet.</div>
+      </div>
+    </aside>
+  </main>
+  <footer class="footer"><span>SIMULATION <b id="simStatus">RUNNING</b></span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>LOCAL WORLD / <b>AUTOSAVE READY</b></span></footer>
+</div>
+
+<div id="labModal" class="modal hidden">
+  <div class="modal-card lab-card">
+    <button class="close" data-close="labModal">×</button>
+    <div class="eyebrow">CAUSALITY ENGINE / 02</div>
+    <h2>Invent a <em>natural law.</em></h2>
+    <p class="modal-intro">A law is not a command. It is a condition the universe must now obey.</p>
+    <label>NAME YOUR LAW<input id="lawName" maxlength="42" placeholder="e.g. The singing roots"></label>
+    <label>CHOOSE A PRINCIPLE<select id="lawSelect">
+      <option value="lightfood">Light becomes nourishment</option>
+      <option value="watermemory">Water remembers where it has been</option>
+      <option value="soundplants">Plants move towards sound</option>
+      <option value="heatback">Heat makes growth turn inward</option>
+      <option value="shadowmatter">Shadows become physical matter</option>
+      <option value="glowwater">Water stores sunlight</option>
+      <option value="rockbirth">Separated stones begin to multiply</option>
+      <option value="raingravity">Rain creates temporary gravity</option>
+      <option value="memoryexchange">Organisms exchange memories</option>
+      <option value="darkgrowth">Life grows stronger in darkness</option>
+      <option value="livingsoil">Soil responds to nearby life</option>
+      <option value="energywind">Energy flows like a wind</option>
+    </select></label>
+    <div class="law-preview" id="lawPreview">Photons are converted into usable biological energy. Plant life can begin to emerge.</div>
+    <div class="law-controls">
+      <label>INTENSITY <span id="intensityValue">60%</span><input id="intensity" type="range" min="10" max="100" value="60"></label>
+      <label>DURATION<select id="duration"><option value="0">Permanent</option><option value="90">90 seconds</option><option value="35">35 seconds</option></select></label>
+    </div>
+    <button id="createLawBtn" class="primary full">ESTABLISH THIS LAW ↗</button>
+  </div>
+</div>
+
+<div id="journalModal" class="modal hidden">
+  <div class="modal-card journal-card"><button class="close" data-close="journalModal">×</button>
+    <div class="eyebrow">ARCHIVE / IRREGULARITIES</div><h2>Discovery <em>journal.</em></h2>
+    <p class="modal-intro">The history of a universe that did not exist until you touched it.</p>
+    <div id="journalEntries" class="journal-entries"><div class="empty-journal">No discoveries yet. The unknown is still intact.</div></div>
+    <button id="shareBtn" class="quiet-btn">↗ Copy planet summary</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
